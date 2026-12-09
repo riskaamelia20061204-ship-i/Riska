@@ -1,0 +1,162 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #dbeafe 0%,
+        #eff6ff 45%,
+        #ffffff 100%
+    );
+
+    color: #1e3a8a;
+}
+
+/* JUDUL */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 750;
+    color: #123a70;
+    margin-bottom: 12px;
+}
+
+h1:nth-of-type(2) {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #4774a9;
+    margin-bottom: 35px;
+}
+
+/* PANEL DAFTAR PERTEMUAN */
+ol {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px;
+
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.12);
+}
+
+/* KARTU PERTEMUAN */
+li {
+    min-width: 0;
+}
+
+li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 54px;
+    padding: 12px;
+
+    background: linear-gradient(
+        120deg,
+        #eff6ff,
+        #ffffff
+    );
+
+    border: 1px solid #d5e5fa;
+    border-radius: 10px;
+
+    color: #1e40af;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+/* LINGKARAN NOMOR */
+li a::before {
+    content: counter(pertemuan);
+
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* NOMOR OTOMATIS */
+ol {
+    counter-reset: pertemuan;
+}
+
+li {
+    counter-increment: pertemuan;
+}
+
+/* EFEK HOVER */
+li a:hover {
+    background: linear-gradient(
+        120deg,
+        #2563eb,
+        #60a5fa
+    );
+
+    color: #ffffff;
+    border-color: transparent;
+
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
+}
+
+li a:hover::before {
+    background: #ffffff;
+    color: #2563eb;
+}
+
+/* RESPONSIF UNTUK HP */
+@media (max-width: 600px) {
+    body {
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h1:nth-of-type(2) {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    ol {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 10px;
+    }
+
+    li a {
+        font-size: 14px;
+    }
+}

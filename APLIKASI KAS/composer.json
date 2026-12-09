@@ -1,0 +1,17 @@
+{
+    "name": "kaskita/aplikasi-kas-kecil",
+    "description": "KasKita - Aplikasi Penerimaan Kas dan Pengeluaran Kas Kecil",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "phpoffice/phpspreadsheet": "^1.29",
+        "dompdf/dompdf": "^2.0"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.7"
+        },
+        "allow-plugins": {}
+    }
+}
+
